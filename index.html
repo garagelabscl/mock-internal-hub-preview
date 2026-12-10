@@ -319,6 +319,8 @@
     input[type="file"] { height: auto !important; min-height: 52px; padding: 10px 12px !important; border: 1px dashed var(--gl-input-border) !important; border-radius: 8px; background: var(--gl-subtle) !important; width: 100%; cursor: pointer; color: var(--gl-muted); }
     input[type="file"]:hover { border-color: var(--gl-accent) !important; }
     input[type="file"]::file-selector-button { margin-right: 10px; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--gl-border); background: var(--gl-surface); color: var(--gl-text); font: inherit; font-weight: 600; box-shadow: var(--gl-shadow-sm); cursor: pointer; }
+    .page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+    .page-actions .btn-sm { height: 36px; border-radius: 999px; }
     .dash-row.is-urgent { background: var(--gl-warn-bg); border-color: var(--gl-warn-bd); }
     .dash-row.is-urgent .feed-meta { color: var(--gl-text); }
     .dash-row.is-urgent .badge-warn { background: var(--gl-surface); }
@@ -2755,6 +2757,14 @@
           </div>
 
           <section class="card">
+            <div class="kpi-head"><strong>Tus tareas pendientes</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="openModal('task-modal')">+ Nueva</button></div></div>
+            <div class="feed-list">
+              <div class="dash-row is-urgent"><div><strong>Aprobar solicitud bolsa SURA 60h</strong><div class="feed-meta">Operación · Por hacer</div></div><span class="badge badge-warn">Hoy</span></div>
+              <div class="dash-row"><div><strong>Enviar NV-0123 Bupa Chile</strong><div class="feed-meta">Comercial · Haciendo</div></div><span class="badge badge-info">En curso</span></div>
+            </div>
+          </section>
+
+          <section class="card">
             <div class="kpi-head" style="flex-wrap:wrap; gap:8px;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <strong>Calendario · ${wk.label}</strong>
@@ -2791,14 +2801,6 @@
 
           <div class="dash-split">
             <div style="display:flex; flex-direction:column; gap:14px;">
-              <section class="card">
-                <div class="kpi-head"><strong>Tus tareas pendientes</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="openModal('task-modal')">+ Nueva</button></div></div>
-                <div class="feed-list">
-                  <div class="dash-row is-urgent"><div><strong>Aprobar solicitud bolsa SURA 60h</strong><div class="feed-meta">Operación · Por hacer</div></div><span class="badge badge-warn">Hoy</span></div>
-                  <div class="dash-row"><div><strong>Enviar NV-0123 Bupa Chile</strong><div class="feed-meta">Comercial · Haciendo</div></div><span class="badge badge-info">En curso</span></div>
-                </div>
-              </section>
-
               <section class="card">
                 <div class="kpi-head"><strong>Últimas cotizaciones que trabajaste</strong><a href="#" onclick="event.preventDefault(); renderView('quotes')" class="kpi-meta" style="color:var(--gl-accent)">Ver panel →</a></div>
                 <div class="feed-list">
