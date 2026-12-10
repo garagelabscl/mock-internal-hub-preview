@@ -17,46 +17,50 @@
       } catch (e) {}
     })();
   </script>
-  <title>Hub Interno · Garage Labs — Mockup Fiel al Modelo</title>
+  <title>Hub Interno · Garage Labs</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --gl-canvas: #F6F8FA; --gl-surface: #FFFFFF; --gl-subtle: #EFF3F6; --gl-border: #DDE4EC;
-      --gl-text: #0F172A; --gl-muted: #526071; --gl-accent: #0F766E; --gl-accent-soft: #CCFBF1; --gl-accent-ink: #FFFFFF;
+      color-scheme: light;
+      --gl-canvas: #EFF2F6; --gl-surface: #FFFFFF; --gl-subtle: #E9EDF2; --gl-border: #D8DEE6; --gl-input-border: #8693A5;
+      --gl-text: #0F172A; --gl-muted: #475569; --gl-accent: #0F766E; --gl-accent-hover: #115E59; --gl-accent-soft: #D5F7F0; --gl-accent-ink: #FFFFFF; --gl-accent-text: #115E59;
       --gl-success-bg: #DCFCE7; --gl-success-fg: #166534; --gl-success-bd: #86EFAC;
-      --gl-warn-bg: #FEF3C7; --gl-warn-fg: #92400E; --gl-warn-bd: #FCD34D;
-      --gl-danger-bg: #FEE2E2; --gl-danger-fg: #991B1B; --gl-danger-bd: #FCA5A5;
-      --gl-info-bg: #DBEAFE; --gl-info-fg: #1E40AF; --gl-info-bd: #93C5FD;
-      --gl-scrollbar-track: #EFF3F6; --gl-scrollbar-thumb: #B6C2CF;
+      --gl-warn-bg: #FFF4DB; --gl-warn-fg: #8A4B00; --gl-warn-bd: #E9B45B;
+      --gl-danger-bg: #FEE9E7; --gl-danger-fg: #B42318; --gl-danger-bd: #FCA5A5;
+      --gl-info-bg: #E0ECFF; --gl-info-fg: #1E40AF; --gl-info-bd: #93C5FD;
+      --gl-scrollbar-track: #E9EDF2; --gl-scrollbar-thumb: #A9B5C4;
+      --gl-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05); --gl-shadow-pop: 0 12px 32px rgb(15 23 42 / 0.16); --gl-shadow-modal: 0 24px 60px rgb(15 23 42 / 0.28);
+      --gl-focus: 3px solid var(--gl-accent);
       accent-color: var(--gl-accent);
       scrollbar-color: var(--gl-scrollbar-thumb) var(--gl-scrollbar-track);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --gl-canvas: #06080B; --gl-surface: #141922; --gl-subtle: #1E2633; --gl-border: #334155;
-        --gl-text: #FFFFFF; --gl-muted: #CBD5E1; --gl-accent: #2DD4BF; --gl-accent-soft: rgba(45,212,191,0.14); --gl-accent-ink: #06080B;
-        --gl-success-bg: rgba(34,197,94,0.14); --gl-success-fg: #86EFAC; --gl-success-bd: rgba(134,239,172,0.35);
-        --gl-warn-bg: rgba(245,158,11,0.14); --gl-warn-fg: #FCD34D; --gl-warn-bd: rgba(252,211,77,0.35);
-        --gl-danger-bg: rgba(239,68,68,0.14); --gl-danger-fg: #FCA5A5; --gl-danger-bd: rgba(252,165,165,0.35);
-        --gl-info-bg: rgba(59,130,246,0.14); --gl-info-fg: #93C5FD; --gl-info-bd: rgba(147,197,253,0.35);
+        --gl-canvas: #090C11; --gl-surface: #151A23; --gl-subtle: #222A37; --gl-border: #323C4D; --gl-input-border: #7C889C;
+        --gl-text: #E8ECF2; --gl-muted: #AEB9C9; --gl-accent: #2DD4BF; --gl-accent-hover: #5EEAD4; --gl-accent-soft: #123A38; --gl-accent-ink: #042F2E; --gl-accent-text: #7FF0E0;
+        --gl-success-bg: #12301F; --gl-success-fg: #86EFAC; --gl-success-bd: #2F6B45;
+        --gl-warn-bg: #2E2414; --gl-warn-fg: #FCD38D; --gl-warn-bd: #7A5A24;
+        --gl-danger-bg: #34191A; --gl-danger-fg: #FDA29B; --gl-danger-bd: #7F3A37;
+        --gl-info-bg: #172844; --gl-info-fg: #93C5FD; --gl-info-bd: #345487;
         --gl-scrollbar-track: #0D1117; --gl-scrollbar-thumb: #3B495E;
+        --gl-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35); --gl-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.5); --gl-shadow-modal: 0 24px 60px rgb(0 0 0 / 0.6);
       }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --gl-canvas: #06080B; --gl-surface: #141922; --gl-subtle: #1E2633; --gl-border: #334155;
-      --gl-text: #FFFFFF; --gl-muted: #CBD5E1; --gl-accent: #2DD4BF; --gl-accent-soft: rgba(45,212,191,0.14); --gl-accent-ink: #06080B;
-      --gl-success-bg: rgba(34,197,94,0.14); --gl-success-fg: #86EFAC; --gl-success-bd: rgba(134,239,172,0.35);
-      --gl-warn-bg: rgba(245,158,11,0.14); --gl-warn-fg: #FCD34D; --gl-warn-bd: rgba(252,211,77,0.35);
-      --gl-danger-bg: rgba(239,68,68,0.14); --gl-danger-fg: #FCA5A5; --gl-danger-bd: rgba(252,165,165,0.35);
-      --gl-info-bg: rgba(59,130,246,0.14); --gl-info-fg: #93C5FD; --gl-info-bd: rgba(147,197,253,0.35);
+      --gl-canvas: #090C11; --gl-surface: #151A23; --gl-subtle: #222A37; --gl-border: #323C4D; --gl-input-border: #7C889C;
+      --gl-text: #E8ECF2; --gl-muted: #AEB9C9; --gl-accent: #2DD4BF; --gl-accent-hover: #5EEAD4; --gl-accent-soft: #123A38; --gl-accent-ink: #042F2E; --gl-accent-text: #7FF0E0;
+      --gl-success-bg: #12301F; --gl-success-fg: #86EFAC; --gl-success-bd: #2F6B45;
+      --gl-warn-bg: #2E2414; --gl-warn-fg: #FCD38D; --gl-warn-bd: #7A5A24;
+      --gl-danger-bg: #34191A; --gl-danger-fg: #FDA29B; --gl-danger-bd: #7F3A37;
+      --gl-info-bg: #172844; --gl-info-fg: #93C5FD; --gl-info-bd: #345487;
       --gl-scrollbar-track: #0D1117; --gl-scrollbar-thumb: #3B495E;
+      --gl-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35); --gl-shadow-pop: 0 12px 32px rgb(0 0 0 / 0.5); --gl-shadow-modal: 0 24px 60px rgb(0 0 0 / 0.6);
     }
     :root[data-theme="light"] {
       color-scheme: light;
-      --gl-canvas: #F6F8FA; --gl-surface: #FFFFFF; --gl-subtle: #EFF3F6; --gl-border: #DDE4EC;
-      --gl-text: #0F172A; --gl-muted: #526071; --gl-accent: #0F766E; --gl-accent-soft: #CCFBF1; --gl-accent-ink: #FFFFFF;
+      --gl-canvas: #EFF2F6; --gl-surface: #FFFFFF; --gl-subtle: #E9EDF2; --gl-border: #D8DEE6; --gl-input-border: #8693A5;
+      --gl-text: #0F172A; --gl-muted: #475569; --gl-accent: #0F766E; --gl-accent-hover: #115E59; --gl-accent-soft: #D5F7F0; --gl-accent-ink: #FFFFFF; --gl-accent-text: #115E59;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -163,10 +167,10 @@
     .helper-btn:hover { border-color: var(--gl-accent); color: var(--gl-accent); background: var(--gl-accent-soft); }
 
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .search-input { flex: 1; min-width: 220px; height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--gl-border); background: var(--gl-surface); color: var(--gl-text); }
-    .filter-select, .field-input { height: 34px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--gl-border); background: var(--gl-canvas); color: var(--gl-text); font-size: 13px; width: 100%; }
+    .search-input { flex: 1; min-width: 220px; height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--gl-input-border); background: var(--gl-surface); color: var(--gl-text); }
+    .filter-select, .field-input { height: 34px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--gl-input-border); background: var(--gl-surface); color: var(--gl-text); font-size: 13px; width: 100%; }
     .filter-select { width: auto; background: var(--gl-surface); }
-    .field-textarea { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--gl-border); background: var(--gl-canvas); color: var(--gl-text); width: 100%; resize: vertical; }
+    .field-textarea { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--gl-input-border); background: var(--gl-surface); color: var(--gl-text); width: 100%; resize: vertical; }
     .field-label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--gl-muted); }
 
     /* Tablas responsivas + ordenables */
@@ -296,11 +300,35 @@
       .sidebar.is-mobile-open { transform: translateX(0); }
       .mobile-menu-btn { display: inline-flex; }
     }
-    .toast { position: fixed; bottom: 18px; right: 18px; background: var(--gl-surface); border: 1px solid var(--gl-accent); color: var(--gl-text); padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: 0 12px 30px rgba(0,0,0,0.25); z-index: 60; display: none; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: var(--gl-surface); border: 1px solid var(--gl-accent); color: var(--gl-text); padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: var(--gl-shadow-pop); z-index: 60; display: none; }
     .toast.is-visible { display: block; }
+
+    /* Pulido visual, sombras, foco y accesibilidad */
+    .topbar { flex-shrink: 0; }
+    .card, .table-card, .form-section { box-shadow: var(--gl-shadow-sm); }
+    .btn, .btn-sm, .row-menu-btn { box-shadow: var(--gl-shadow-sm); }
+    .btn-primary:hover { background: var(--gl-accent-hover); border-color: var(--gl-accent-hover); filter: none; }
+    .btn:disabled, .btn-sm:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .search-input:hover, .filter-select:hover, .field-input:hover, .modal-field:hover, .field-textarea:hover { border-color: var(--gl-accent); }
+    :focus-visible { outline: var(--gl-focus); outline-offset: 2px; }
+    #appMain:focus { outline: none; }
+    .modal-field { border: 1px solid var(--gl-input-border); }
+    .theme-btn[aria-pressed="true"] { background: var(--gl-accent-soft); border: 1px solid var(--gl-accent); color: var(--gl-accent-text); font-weight: 700; }
+    .nav-item.is-active, .admin-subitem.is-active { color: var(--gl-accent-text); box-shadow: inset 3px 0 0 var(--gl-accent); }
+    .badge-accent { color: var(--gl-accent-text); }
+    input[type="file"] { height: auto !important; min-height: 52px; padding: 10px 12px !important; border: 1px dashed var(--gl-input-border) !important; border-radius: 8px; background: var(--gl-subtle) !important; width: 100%; cursor: pointer; color: var(--gl-muted); }
+    input[type="file"]:hover { border-color: var(--gl-accent) !important; }
+    input[type="file"]::file-selector-button { margin-right: 10px; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--gl-border); background: var(--gl-surface); color: var(--gl-text); font: inherit; font-weight: 600; box-shadow: var(--gl-shadow-sm); cursor: pointer; }
+    .dash-row.is-urgent { background: var(--gl-warn-bg); border-color: var(--gl-warn-bd); }
+    .dash-row.is-urgent .feed-meta { color: var(--gl-text); }
+    .dash-row.is-urgent .badge-warn { background: var(--gl-surface); }
+    .skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--gl-accent); color: var(--gl-accent-ink); padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+    .skip-link:focus { top: 8px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
+  <a href="#appMain" class="skip-link">Saltar al contenido principal</a>
   <div class="app-shell">
     <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
       <div class="sidebar-header">
@@ -426,7 +454,7 @@
         </div>
         <div class="topbar-actions" id="topbarActions"></div>
       </header>
-      <main id="appMain" class="page-content"></main>
+      <main id="appMain" class="page-content" tabindex="-1"></main>
     </div>
   </div>
 
@@ -476,7 +504,7 @@
     <div class="dialog-head">
       <div>
         <strong id="customer-modal-title" style="font-size:16px;">Nuevo / Editar Cliente</strong>
-        <div class="kpi-meta">Campos reales de <code>Customer</code> y <code>Contact</code></div>
+        <div class="kpi-meta">Datos de la empresa y contactos asociados</div>
       </div>
       <button type="button" class="btn-sm" commandfor="customer-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
@@ -547,7 +575,7 @@
 
   <dialog id="opportunity-modal" class="dialog-lg" aria-labelledby="opp-modal-title">
     <div class="dialog-head">
-      <div><strong id="opp-modal-title" style="font-size:16px;">Nueva / Editar Oportunidad</strong><div class="kpi-meta">Campos reales de <code>Opportunity</code> (<code>app/views/opportunities/_form.html.erb</code>)</div></div>
+      <div><strong id="opp-modal-title" style="font-size:16px;">Nueva / Editar Oportunidad</strong><div class="kpi-meta">Seguimiento comercial de la oportunidad</div></div>
       <button type="button" class="btn-sm" commandfor="opportunity-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('opportunity-modal'); showToast('Oportunidad guardada correctamente.');">
@@ -586,7 +614,7 @@
 
   <dialog id="invoice-modal" class="dialog-lg" aria-labelledby="inv-modal-title">
     <div class="dialog-head">
-      <div><strong id="inv-modal-title" style="font-size:16px;">Nueva / Editar Factura (Nota de Venta)</strong><div class="kpi-meta">Campos reales de <code>Invoice</code> (<code>app/views/invoices/_form.html.erb</code>)</div></div>
+      <div><strong id="inv-modal-title" style="font-size:16px;">Nueva / Editar Factura (Nota de Venta)</strong><div class="kpi-meta">Registro de facturación y documento SII</div></div>
       <button type="button" class="btn-sm" commandfor="invoice-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('invoice-modal'); showToast('Factura / Nota de Venta guardada.');">
@@ -656,7 +684,7 @@
 
   <dialog id="task-modal" class="dialog-lg" aria-labelledby="task-modal-title">
     <div class="dialog-head">
-      <div><strong id="task-modal-title" style="font-size:16px;">Nueva / Editar Tarea</strong><div class="kpi-meta">Campos reales de <code>Task</code> (<code>app/views/tasks/_form.html.erb</code>)</div></div>
+      <div><strong id="task-modal-title" style="font-size:16px;">Nueva / Editar Tarea</strong><div class="kpi-meta">Asigna responsable, estado y archivos adjuntos</div></div>
       <button type="button" class="btn-sm" commandfor="task-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('task-modal'); showToast('Tarea guardada correctamente.');">
@@ -686,7 +714,7 @@
 
   <dialog id="kanban-modal" class="dialog-lg" aria-labelledby="kanban-modal-title">
     <div class="dialog-head">
-      <div><strong id="kanban-modal-title" style="font-size:16px;">Nuevo / Editar Kanban</strong><div class="kpi-meta">Campos reales de <code>Kanban</code> (<code>app/views/kanbans/_form.html.erb</code>) + preferencia por defecto</div></div>
+      <div><strong id="kanban-modal-title" style="font-size:16px;">Nuevo / Editar Kanban</strong><div class="kpi-meta">Configuración de columnas y tablero por defecto</div></div>
       <button type="button" class="btn-sm" commandfor="kanban-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); createOrUpdateKanbanFromModal(this);">
@@ -723,7 +751,7 @@
 
   <dialog id="talent-modal" class="dialog-lg" aria-labelledby="talent-modal-title">
     <div class="dialog-head">
-      <div><strong id="talent-modal-title" style="font-size:16px;">Nuevo / Editar Talento</strong><div class="kpi-meta">Campos reales de <code>Talent</code> (<code>app/views/talents/_form.html.erb</code>)</div></div>
+      <div><strong id="talent-modal-title" style="font-size:16px;">Nuevo / Editar Talento</strong><div class="kpi-meta">Ficha de perfil técnico y proceso de selección</div></div>
       <button type="button" class="btn-sm" commandfor="talent-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); saveTalentFromModal(this);">
@@ -782,7 +810,7 @@
 
   <dialog id="job-opening-modal" class="dialog-lg" aria-labelledby="job-modal-title">
     <div class="dialog-head">
-      <div><strong id="job-modal-title" style="font-size:16px;">Nueva / Editar Vacante</strong><div class="kpi-meta">Campos reales de <code>JobOpening</code> (<code>app/views/job_openings/_form.html.erb</code>)</div></div>
+      <div><strong id="job-modal-title" style="font-size:16px;">Nueva / Editar Vacante</strong><div class="kpi-meta">Detalle del puesto y rango salarial</div></div>
       <button type="button" class="btn-sm" commandfor="job-opening-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('job-opening-modal'); showToast('Vacante guardada correctamente.');">
@@ -825,7 +853,7 @@
 
   <dialog id="admin-user-modal" class="dialog-lg" aria-labelledby="admin-user-title">
     <div class="dialog-head">
-      <div><strong id="admin-user-title" style="font-size:16px;">Nuevo / Editar Usuario</strong><div class="kpi-meta">Campos reales de <code>User</code> (<code>app/views/admin/users/_form.html.erb</code>)</div></div>
+      <div><strong id="admin-user-title" style="font-size:16px;">Nuevo / Editar Usuario</strong><div class="kpi-meta">Cuenta interna, rol y permisos de acceso</div></div>
       <button type="button" class="btn-sm" commandfor="admin-user-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('admin-user-modal'); showToast('Usuario guardado correctamente.');">
@@ -860,7 +888,7 @@
 
   <dialog id="admin-role-modal" class="dialog-lg" aria-labelledby="admin-role-title">
     <div class="dialog-head">
-      <div><strong id="admin-role-title" style="font-size:16px;">Nuevo / Editar Rol</strong><div class="kpi-meta">Matriz de permisos Pundit (<code>app/views/admin/roles/_form.html.erb</code>)</div></div>
+      <div><strong id="admin-role-title" style="font-size:16px;">Nuevo / Editar Rol</strong><div class="kpi-meta">Permisos por sección para este perfil</div></div>
       <button type="button" class="btn-sm" commandfor="admin-role-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('admin-role-modal'); showToast('Rol y permisos guardados.');">
@@ -898,7 +926,7 @@
 
   <dialog id="admin-resource-modal" class="dialog-lg" aria-labelledby="admin-res-title">
     <div class="dialog-head">
-      <div><strong id="admin-res-title" style="font-size:16px;">Nuevo / Editar Recurso</strong><div class="kpi-meta">Campos reales de <code>Resource</code> (<code>app/views/admin/resources/_form.html.erb</code>)</div></div>
+      <div><strong id="admin-res-title" style="font-size:16px;">Nuevo / Editar Recurso</strong><div class="kpi-meta">Perfil de costo base y tarifa por hora</div></div>
       <button type="button" class="btn-sm" commandfor="admin-resource-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('admin-resource-modal'); showToast('Recurso guardado.');">
@@ -932,7 +960,7 @@
 
   <dialog id="admin-holiday-modal" class="dialog-lg" aria-labelledby="admin-hol-title">
     <div class="dialog-head">
-      <div><strong id="admin-hol-title" style="font-size:16px;">Nuevo / Editar Feriado Garage Labs</strong><div class="kpi-meta">Campos reales de <code>GarageHoliday</code> (<code>app/views/admin/garage_holidays/_form.html.erb</code>)</div></div>
+      <div><strong id="admin-hol-title" style="font-size:16px;">Nuevo / Editar Feriado Garage Labs</strong><div class="kpi-meta">Fecha y regla de repetición en el calendario</div></div>
       <button type="button" class="btn-sm" commandfor="admin-holiday-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('admin-holiday-modal'); showToast('Feriado guardado.');">
@@ -960,7 +988,7 @@
 
   <dialog id="admin-cf-modal" class="dialog-lg" aria-labelledby="admin-cf-title">
     <div class="dialog-head">
-      <div><strong id="admin-cf-title" style="font-size:16px;">Nuevo / Editar Campo personalizado</strong><div class="kpi-meta">Campos reales de <code>CustomFieldDefinition</code> (<code>app/views/admin/custom_field_definitions/_form.html.erb</code>)</div></div>
+      <div><strong id="admin-cf-title" style="font-size:16px;">Nuevo / Editar Campo personalizado</strong><div class="kpi-meta">Definición de campo adicional por sección</div></div>
       <button type="button" class="btn-sm" commandfor="admin-cf-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('admin-cf-modal'); showToast('Campo personalizado guardado.');">
@@ -986,7 +1014,7 @@
 
   <dialog id="admin-toro-modal" class="dialog-lg" aria-labelledby="admin-toro-title">
     <div class="dialog-head">
-      <div><strong id="admin-toro-title" style="font-size:16px;">Registrar El Toro</strong><div class="kpi-meta">Reconocimiento semanal / mensual (<code>app/views/admin/toro/index.html.erb</code>)</div></div>
+      <div><strong id="admin-toro-title" style="font-size:16px;">Registrar El Toro</strong><div class="kpi-meta">Reconocimiento semanal y mensual del equipo</div></div>
       <button type="button" class="btn-sm" commandfor="admin-toro-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('admin-toro-modal'); showToast('El Toro registrado.');">
@@ -1013,7 +1041,7 @@
 
   <dialog id="hour-pack-modal" class="dialog-lg" aria-labelledby="hp-modal-title">
     <div class="dialog-head">
-      <div><strong id="hp-modal-title" style="font-size:16px;">Nueva / Editar Bolsa de horas</strong><div class="kpi-meta">Campos reales de <code>HourPack</code> (<code>app/views/hour_packs/_form.html.erb</code>)</div></div>
+      <div><strong id="hp-modal-title" style="font-size:16px;">Nueva / Editar Bolsa de horas</strong><div class="kpi-meta">Configuración de horas, tarifa y vigencia</div></div>
       <button type="button" class="btn-sm" commandfor="hour-pack-modal" command="close" aria-label="Cerrar">✕</button>
     </div>
     <form onsubmit="event.preventDefault(); closeModal('hour-pack-modal'); showToast('Bolsa de horas guardada.');">
@@ -1096,7 +1124,7 @@
     <div class="popover-menu">
       <button type="button" class="popover-link" onclick="openShowFromRow()">Ver</button>
       <button type="button" class="popover-link" onclick="openFormFromRow()">Editar</button>
-      <button type="button" class="popover-link" style="color:var(--gl-danger-fg)" onclick="showToast('Registro enviado a eliminados (soft-delete).')">Borrar</button>
+      <button type="button" class="popover-link" style="color:var(--gl-danger-fg)" onclick="showToast('Registro eliminado.')">Borrar</button>
     </div>
   </div>
 
@@ -2606,6 +2634,7 @@
       const bc = document.getElementById("breadcrumbs");
       const adminMeta = view === "admin" ? (ADMIN_META[currentAdminTab] || { label: currentAdminTab }) : null;
       const subLabel = view === "admin" ? `<span>›</span><span class="current">${adminMeta.label}</span>` : "";
+      document.title = `${view === "admin" ? adminMeta.label : meta.label} · Hub Interno · Garage Labs`;
       if (view === "quote_form") {
         const qTitle = quoteFormMode === "edit" ? `Editar · ${editingQuoteCode}` : "Nueva cotización";
         bc.innerHTML = `<span>Comercial y Facturación</span><span>›</span><a href="#" onclick="event.preventDefault(); renderView('quotes')">Cotizaciones</a><span>›</span><span class="current">${qTitle}</span>`;
@@ -2763,18 +2792,18 @@
           <div class="dash-split">
             <div style="display:flex; flex-direction:column; gap:14px;">
               <section class="card">
-                <div class="kpi-head"><strong>Últimas cotizaciones que trabajaste</strong><a href="#" onclick="event.preventDefault(); renderView('quotes')" class="kpi-meta" style="color:var(--gl-accent)">Ver panel →</a></div>
+                <div class="kpi-head"><strong>Tus tareas pendientes</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="openModal('task-modal')">+ Nueva</button></div></div>
                 <div class="feed-list">
-                  <div class="dash-row"><div><strong>COT-144 · Bolsa Soporte Q1 2027 (120h)</strong><div class="feed-meta">SURA Asset Management · 216 UF · En revisión</div></div><button type="button" class="btn btn-sm" onclick="openQuoteShow(144)">Abrir</button></div>
-                  <div class="dash-row"><div><strong>COT-142 · Evolución Portal Clientes v2</strong><div class="feed-meta">Bupa Chile · 480 UF · NV-0123</div></div><button type="button" class="btn btn-sm" onclick="openQuoteShow(142)">Abrir</button></div>
+                  <div class="dash-row is-urgent"><div><strong>Aprobar solicitud bolsa SURA 60h</strong><div class="feed-meta">Operación · Por hacer</div></div><span class="badge badge-warn">Hoy</span></div>
+                  <div class="dash-row"><div><strong>Enviar NV-0123 Bupa Chile</strong><div class="feed-meta">Comercial · Haciendo</div></div><span class="badge badge-info">En curso</span></div>
                 </div>
               </section>
 
               <section class="card">
-                <div class="kpi-head"><strong>Tus tareas pendientes</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" onclick="openModal('task-modal')">+ Nueva</button></div></div>
+                <div class="kpi-head"><strong>Últimas cotizaciones que trabajaste</strong><a href="#" onclick="event.preventDefault(); renderView('quotes')" class="kpi-meta" style="color:var(--gl-accent)">Ver panel →</a></div>
                 <div class="feed-list">
-                  <div class="dash-row"><div><strong>Aprobar solicitud bolsa SURA 60h</strong><div class="feed-meta">Operación · Por hacer</div></div><span class="badge badge-warn">Hoy</span></div>
-                  <div class="dash-row"><div><strong>Enviar NV-0123 Bupa Chile</strong><div class="feed-meta">Comercial · Haciendo</div></div><span class="badge badge-info">En curso</span></div>
+                  <div class="dash-row"><div><strong>COT-144 · Bolsa Soporte Q1 2027 (120h)</strong><div class="feed-meta">SURA Asset Management · 216 UF · En revisión</div></div><button type="button" class="btn btn-sm" onclick="openQuoteShow(144)">Abrir</button></div>
+                  <div class="dash-row"><div><strong>COT-142 · Evolución Portal Clientes v2</strong><div class="feed-meta">Bupa Chile · 480 UF · NV-0123</div></div><button type="button" class="btn btn-sm" onclick="openQuoteShow(142)">Abrir</button></div>
                 </div>
               </section>
 
@@ -2935,7 +2964,7 @@
 
             <div class="grid-2" style="gap:16px;">
               <div class="card">
-                <div class="kpi-head"><strong>Top Clientes por facturación (barras horizontales)</strong><button type="button" class="btn btn-sm" onclick="analyticsTab='facturacion'; renderView('dashboards')">Ver detalle →</button></div>
+                <div class="kpi-head"><strong>Clientes que más facturan</strong><button type="button" class="btn btn-sm" onclick="analyticsTab='facturacion'; renderView('dashboards')">Ver detalle →</button></div>
                 <div class="hbar-list" style="margin-top:12px;">
                   ${topCustomers.map(c => `<div class="hbar-row">
                     <span style="font-weight:600; truncate;">${c.name}</span>
@@ -3159,9 +3188,9 @@
                   ${rows.map(r => `
                     <tr>
                       <th data-label="Cotización"><a href="#" onclick="event.preventDefault(); openQuoteShow(${r.id})" style="color:var(--gl-accent)">${r.name}</a><div class="kpi-meta">${r.code} ${r.legacy_code ? `· <strong>${r.legacy_code}</strong>` : ""} ${r.po !== "—" ? (r.po_pdf ? `· <a href="#" onclick="event.preventDefault(); openPOPdfModal(QUOTES.find(x=>x.id===${r.id}))" style="color:var(--gl-accent); font-weight:600; text-decoration:underline;" title="Abrir PDF de la Orden de Compra">${r.po} ↗</a>` : `· ${r.po}`) : ""}</div></th>
-                      ${c.status ? `<td data-label="Estado"><span class="badge ${r.status === 'aprobada' ? 'badge-success' : r.status === 'borrador' ? 'badge-warn' : 'badge-info'}">${r.status}</span></td>` : ""}
+                      ${c.status ? `<td data-label="Estado"><span class="badge ${r.status === 'aprobada' ? 'badge-success' : r.status === 'borrador' ? 'badge-warn' : 'badge-info'}">${r.status.replace(/_/g, " ").replace(/^\w/, ch => ch.toUpperCase())}</span></td>` : ""}
                       ${c.invoice ? `<td data-label="Factura">${r.invoice_status}</td>` : ""}
-                      ${c.type ? `<td data-label="Tipo">${r.record_type.replace(/_/g, " ")}</td>` : ""}
+                      ${c.type ? `<td data-label="Tipo">${r.record_type.replace(/_/g, " ").replace(/^\w/, ch => ch.toUpperCase())}</td>` : ""}
                       ${c.customer ? `<td data-label="Cliente">${r.customer}</td>` : ""}
                       ${c.total ? `<td data-label="Total" class="num"><strong>${r.total}</strong><div class="kpi-meta">margen ${r.margin}</div></td>` : ""}
                       ${c.created ? `<td data-label="Creada">${r.created}</td>` : ""}
@@ -3440,7 +3469,7 @@
         let rows = CUSTOMERS.filter(c => (!customerFilter.status || c.status === customerFilter.status) && (!customerFilter.owner || c.owner === customerFilter.owner));
         rows = applySort("customers", rows, [r => r.name, r => r.status, r => r.industry, r => r.owner, r => r.last_contact]);
         main.innerHTML = `
-          <div class="page-header"><div><h1 class="page-title">Clientes</h1><p class="page-subtitle">Columnas y filtros reales de app/views/customers/index.html.erb</p></div><button type="button" class="btn btn-sm" onclick="showToast('Exportando clientes CSV…')">Exportar CSV</button></div>
+          <div class="page-header"><div><h1 class="page-title">Clientes</h1><p class="page-subtitle">Listado de empresas, estado comercial y ejecutivo responsable</p></div><button type="button" class="btn btn-sm" onclick="showToast('Exportando clientes CSV…')">Exportar CSV</button></div>
           <div class="kpi-grid">
             <div class="card"><div class="kpi-head"><span class="kpi-label">Total de clientes</span><button type="button" class="helper-btn" onclick="openHelper(this,'Total de clientes','Cantidad total de clientes activos, en negociación o prospectos que coinciden con los filtros aplicados (excluye eliminados).')">?</button></div><div class="kpi-value">${CUSTOMERS.length}</div></div>
             <div class="card"><div class="kpi-head"><span class="kpi-label">En embudo</span><button type="button" class="helper-btn" onclick="openHelper(this,'Clientes en embudo','Clientes en estados activos comerciales (Customer::ACTIVE_STATUSES: prospecto, contactado, en_negociacion, etc.). Excluye clientes cerrados o inactivos.')">?</button></div><div class="kpi-value" style="color:var(--gl-accent)">3</div></div>
@@ -3451,7 +3480,7 @@
           </div>
           <div class="table-card responsive-table"><div tabindex="0" role="region" aria-label="Clientes" class="table-wrapper"><table>
             <thead><tr>${thSort("customers",0,"Nombre")}${thSort("customers",1,"Estado")}${thSort("customers",2,"Rubro")}${thSort("customers",3,"Ejecutivo")}${thSort("customers",4,"Último contacto")}<th></th></tr></thead>
-            <tbody>${rows.map(c => `<tr><th data-label="Nombre"><a href="#" onclick="event.preventDefault(); openCustomerDetail('${c.name}')" style="color:var(--gl-accent)">${c.name}</a><div class="kpi-meta">${c.rut}</div></th><td data-label="Estado"><span class="badge ${c.status==='activo'?'badge-success':'badge-warn'}">${c.status}</span></td><td data-label="Rubro">${c.industry}</td><td data-label="Ejecutivo">${c.owner}</td><td data-label="Último contacto">${c.last_contact}</td><td style="text-align:right;"><button type="button" class="row-menu-btn" aria-label="Acciones" onclick="openRowMenu(this, [{label:'Ver detalle', fn:()=>openCustomerDetail('${c.name}')}, {label:'Editar', fn:()=>openModal('customer-modal')}, {label:'Eliminar', danger:true, fn:()=>showToast('Cliente enviado a eliminados.')}])">⋯</button></td></tr>`).join("")}</tbody>
+            <tbody>${rows.map(c => `<tr><th data-label="Nombre"><a href="#" onclick="event.preventDefault(); openCustomerDetail('${c.name}')" style="color:var(--gl-accent)">${c.name}</a><div class="kpi-meta">${c.rut}</div></th><td data-label="Estado"><span class="badge ${c.status==='activo'?'badge-success':'badge-warn'}">${c.status.replace(/_/g,' ').replace(/^\w/, ch=>ch.toUpperCase())}</span></td><td data-label="Rubro">${c.industry}</td><td data-label="Ejecutivo">${c.owner}</td><td data-label="Último contacto">${c.last_contact}</td><td style="text-align:right;"><button type="button" class="row-menu-btn" aria-label="Acciones" onclick="openRowMenu(this, [{label:'Ver detalle', fn:()=>openCustomerDetail('${c.name}')}, {label:'Editar', fn:()=>openModal('customer-modal')}, {label:'Eliminar', danger:true, fn:()=>showToast('Cliente eliminado.')}])">⋯</button></td></tr>`).join("")}</tbody>
           </table></div></div>`;
       } else if (view === "customer_form") {
         main.innerHTML = `
@@ -3731,7 +3760,7 @@
         const pendingCount = TASKS.filter(t => t.status === "por_hacer" || t.status === "haciendo").length;
         main.innerHTML = `
           <div class="page-header">
-            <div><h1 class="page-title">Panel de tareas</h1><p class="page-subtitle">Resumen y seguimiento de tareas (<code>app/views/tasks/index.html.erb</code>)</p></div>
+            <div><h1 class="page-title">Panel de tareas</h1><p class="page-subtitle">Resumen y seguimiento de tareas del equipo</p></div>
             <div class="page-actions">
               <button type="button" class="btn btn-sm" onclick="activeKanbanId=1; kanbanViewMode='board'; renderView('kanbans')">Ver en Kanban</button>
               <button type="button" class="btn btn-sm" onclick="showToast('Exportando tareas.csv…')">Exportar CSV</button>
@@ -3766,7 +3795,7 @@
             <thead><tr>${thSort("tasks",0,"Título")}${thSort("tasks",1,"Estado")}${thSort("tasks",2,"Responsable")}${thSort("tasks",3,"Tags")}${thSort("tasks",4,"Creada")}<th></th></tr></thead>
             <tbody>${rows.map(t => `<tr>
               <th data-label="Título"><a href="#" onclick="event.preventDefault(); openTaskDetail(${t.id})" style="color:var(--gl-accent);">${t.title}</a></th>
-              <td data-label="Estado"><span class="badge ${t.status==='hecho'?'badge-success':t.status==='haciendo'?'badge-info':'badge-warn'}">${t.status.replace('_',' ')}</span></td>
+              <td data-label="Estado"><span class="badge ${t.status==='hecho'?'badge-success':t.status==='haciendo'?'badge-info':'badge-warn'}">${t.status.replace('_',' ').replace(/^\w/, ch=>ch.toUpperCase())}</span></td>
               <td data-label="Responsable">${t.assignee}</td>
               <td data-label="Tags">${t.tags}</td>
               <td data-label="Creada">${t.created}</td>
@@ -3874,7 +3903,7 @@
         const inProcessCount = TALENTS.filter(t => t.status !== "contratado" && t.status !== "descartado").length;
         main.innerHTML = `
           <div class="page-header">
-            <div><h1 class="page-title">Panel de talentos</h1><p class="page-subtitle">Resumen del embudo de reclutamiento (<code>app/views/talents/index.html.erb</code>)</p></div>
+            <div><h1 class="page-title">Panel de talentos</h1><p class="page-subtitle">Resumen del embudo de reclutamiento y perfiles técnicos</p></div>
             <div class="page-actions"><button type="button" class="btn btn-sm" onclick="showToast('Carga masiva CSV de talentos')">Carga masiva</button><button type="button" class="btn btn-sm" onclick="showToast('Exportando talentos.csv…')">Exportar CSV</button></div>
           </div>
           <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,240px));">
@@ -3909,7 +3938,7 @@
             <thead><tr>${thSort("talents",0,"Talento")}${thSort("talents",1,"Estado")}${thSort("talents",2,"Rol/Área")}${thSort("talents",3,"Cliente")}${thSort("talents",4,"Reclutador")}${thSort("talents",5,"Creado")}<th></th></tr></thead>
             <tbody>${rows.map(t => `<tr>
               <th data-label="Talento"><a href="#" onclick="event.preventDefault(); openTalentDetail(${t.id})" style="color:var(--gl-accent);">${t.name}</a><div class="kpi-meta">${t.seniority} · Inglés ${t.ingles} · ${t.rate}</div></th>
-              <td data-label="Estado"><span class="badge ${t.status==='en_cliente'||t.status==='contratado'?'badge-success':t.status==='en_proceso'?'badge-warn':'badge-info'}">${t.status.replace('_',' ')}</span></td>
+              <td data-label="Estado"><span class="badge ${t.status==='en_cliente'||t.status==='contratado'?'badge-success':t.status==='en_proceso'?'badge-warn':'badge-info'}">${t.status.replace('_',' ').replace(/^\w/, ch=>ch.toUpperCase())}</span></td>
               <td data-label="Rol/Área"><strong>${t.especialidad}</strong><div class="kpi-meta">${t.stack}</div></td>
               <td data-label="Cliente">${t.customer}</td>
               <td data-label="Reclutador">${t.recruiter}</td>
@@ -3931,7 +3960,7 @@
         const lostCount = JOB_OPENINGS.filter(j => j.status === "perdida").length;
         main.innerHTML = `
           <div class="page-header">
-            <div><h1 class="page-title">Panel de vacantes</h1><p class="page-subtitle">Resumen de procesos de selección (<code>app/views/job_openings/index.html.erb</code>)</p></div>
+            <div><h1 class="page-title">Panel de vacantes</h1><p class="page-subtitle">Resumen de procesos de selección abiertos y cerrados</p></div>
             <div class="page-actions"><button type="button" class="btn btn-sm" onclick="showToast('Carga masiva CSV de vacantes')">Carga masiva</button><button type="button" class="btn btn-sm" onclick="showToast('Exportando vacantes.csv…')">Exportar CSV</button></div>
           </div>
           <div class="kpi-grid">
@@ -3969,7 +3998,7 @@
               <td data-label="Rango salarial">${j.salary_range}</td>
               <td data-label="Candidatos" class="num">${j.candidates}</td>
               <td data-label="Días abiertos" class="num">${j.days_open} d</td>
-              <td data-label="Estado"><span class="badge ${j.status==='ganada'?'badge-success':j.status==='on_hold'?'badge-warn':j.status==='perdida'?'badge-danger':'badge-info'}">${j.status.replace('_',' ')}</span></td>
+              <td data-label="Estado"><span class="badge ${j.status==='ganada'?'badge-success':j.status==='on_hold'?'badge-warn':j.status==='perdida'?'badge-danger':'badge-info'}">${j.status==='on_hold'?'En pausa':j.status.replace('_',' ').replace(/^\w/, ch=>ch.toUpperCase())}</span></td>
               <td style="text-align:right;"><button type="button" class="row-menu-btn" aria-label="Acciones" onclick="openRowMenu(this, [{label:'Ver vacante y candidatos', fn:()=>openJobDetail(${j.id})}, {label:'Editar', fn:()=>openModal('job-opening-modal')}, {label:'Eliminar', danger:true, fn:()=>showToast('Vacante eliminada.')}])">⋯</button></td>
             </tr>`).join("")}</tbody>
           </table></div></div>`;
@@ -4030,7 +4059,7 @@
             (!adminUserFilter.role || u.role === adminUserFilter.role)
           );
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · Usuarios</h1><p class="page-subtitle">Cuentas internas, roles Pundit y estado de acceso (<code>app/views/admin/users/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · Usuarios</h1><p class="page-subtitle">Cuentas internas, roles y permisos de acceso</p></div></div>
             <div class="toolbar">
               <input type="search" class="search-input" placeholder="Buscar por nombre, correo o rol…" value="${adminUserFilter.q}" oninput="adminUserFilter.q=this.value; renderView('admin')">
               <select class="filter-select" onchange="adminUserFilter.role=this.value; renderView('admin')">
@@ -4052,7 +4081,7 @@
             </table></div></div>`;
         } else if (currentAdminTab === "roles") {
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · Roles y permisos</h1><p class="page-subtitle">Perfiles de acceso Pundit por sección (<code>app/views/admin/roles/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · Roles y permisos</h1><p class="page-subtitle">Perfiles de acceso por sección para el equipo</p></div></div>
             <div class="table-card responsive-table"><div class="table-wrapper"><table>
               <thead><tr><th>Rol</th><th class="num">Usuarios</th><th>Por defecto</th><th>Permisos</th><th></th></tr></thead>
               <tbody>${ADMIN_ROLES.map(r => `<tr>
@@ -4065,7 +4094,7 @@
             </table></div></div>`;
         } else if (currentAdminTab === "resources") {
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · Recursos</h1><p class="page-subtitle">Perfiles de costo base utilizados en cotizaciones (<code>app/views/admin/resources/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · Recursos</h1><p class="page-subtitle">Perfiles de costo base utilizados en cotizaciones</p></div></div>
             <div class="table-card responsive-table"><div class="table-wrapper"><table>
               <thead><tr><th>Código</th><th>Nombre</th><th>Rol</th><th class="num">Tarifa/h</th><th></th></tr></thead>
               <tbody>${RESOURCES.map(r => `<tr>
@@ -4078,7 +4107,7 @@
             </table></div></div>`;
         } else if (currentAdminTab === "holidays") {
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · Feriados Garage Labs</h1><p class="page-subtitle">Calendario laboral para cálculo de días hábiles (<code>app/views/admin/garage_holidays/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · Feriados Garage Labs</h1><p class="page-subtitle">Calendario laboral para cálculo de días hábiles</p></div></div>
             <div class="table-card responsive-table"><div class="table-wrapper"><table>
               <thead><tr><th>Nombre</th><th>Fecha</th><th>Tipo</th><th>Repetición</th><th>Termina</th><th></th></tr></thead>
               <tbody>${ADMIN_HOLIDAYS.map(h => `<tr>
@@ -4093,7 +4122,7 @@
         } else if (currentAdminTab === "custom_fields") {
           const rows = ADMIN_CUSTOM_FIELDS.filter(f => !adminCfFilter.model || f.model === adminCfFilter.model);
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · Campos personalizados</h1><p class="page-subtitle">Definición dinámica por modelo (<code>app/views/admin/custom_field_definitions/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · Campos personalizados</h1><p class="page-subtitle">Definición de campos adicionales por sección</p></div></div>
             <div class="toolbar">
               <select class="filter-select" onchange="adminCfFilter.model=this.value; renderView('admin')">
                 <option value="">Modelo: Todos</option><option value="Quote" ${adminCfFilter.model==='Quote'?'selected':''}>Quote</option><option value="Customer" ${adminCfFilter.model==='Customer'?'selected':''}>Customer</option><option value="Task" ${adminCfFilter.model==='Task'?'selected':''}>Task</option>
@@ -4115,7 +4144,7 @@
           const tList = currentToroTab === "semana" ? ADMIN_TORO_WEEK : ADMIN_TORO_MONTH;
           const listKey = currentToroTab === "semana" ? "toro_w" : "toro_m";
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · El Toro</h1><p class="page-subtitle">Reconocimiento interno semanal y mensual (<code>app/views/admin/toro/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · El Toro</h1><p class="page-subtitle">Reconocimiento interno semanal y mensual</p></div></div>
             <div class="tabs">
               <button type="button" class="tab-btn ${currentToroTab==='semana'?'is-active':''}" onclick="currentToroTab='semana'; renderView('admin')">Toro de la semana</button>
               <button type="button" class="tab-btn ${currentToroTab==='mes'?'is-active':''}" onclick="currentToroTab='mes'; renderView('admin')">Toro del mes</button>
@@ -4132,7 +4161,7 @@
             </table></div></div>`;
         } else if (currentAdminTab === "rates") {
           main.innerHTML = `
-            <div class="page-header"><div><h1 class="page-title">Administración · Tarifas</h1><p class="page-subtitle">Edición directa de tarifa/hora por recurso (<code>app/views/admin/rates/index.html.erb</code>)</p></div></div>
+            <div class="page-header"><div><h1 class="page-title">Administración · Tarifas</h1><p class="page-subtitle">Edición directa de tarifa por hora para cada recurso</p></div></div>
             <div class="table-card responsive-table"><div class="table-wrapper"><table>
               <thead><tr><th>Código</th><th>Recurso</th><th>Rol</th><th class="num">Tarifa/h (CLP)</th><th></th></tr></thead>
               <tbody>${RESOURCES.map(r => `<tr>
