@@ -2540,18 +2540,79 @@
       const main = document.getElementById("appMain");
 
       if (view === "dashboard") {
-        const weekDays = [
-          { day: "Lun 07", isToday: false, holiday: null, events: [{ time: "10:00", title: "Sync Comercial", kind: "gcal" }] },
-          { day: "Mar 08", isToday: false, holiday: { label: "Inmaculada Concepción", type: "legal" }, events: [] },
-          { day: "Mié 09", isToday: false, holiday: null, events: [{ time: "16:00", title: "Demo Portal SURA", kind: "gcal" }] },
-          { day: "Jue 10", isToday: true, holiday: null, events: [{ time: "09:30", title: "Daily Garage Labs", kind: "gcal" }, { time: "15:00", title: "Rev. Portal Bupa", kind: "gcal" }, { time: "Hito", title: "Cierre Q4 + NV-0123", kind: "hito" }] },
-          { day: "Vie 11", isToday: false, holiday: { label: "Tarde libre GL (14:00)", type: "gl" }, events: [{ time: "11:00", title: "Kickoff Melón", kind: "gcal" }] },
-          { day: "Sáb 12", isToday: false, holiday: null, events: [] },
-          { day: "Dom 13", isToday: false, holiday: null, events: [] }
+        const DECEMBER_WEEKS = [
+          {
+            label: "01 – 06 Dic 2026",
+            milestone: "Planificación mensual + Cierre facturación noviembre",
+            days: [
+              { day: "Mar 01", isToday: false, holiday: null, events: [{ time: "09:30", title: "Planning Diciembre", kind: "gcal" }] },
+              { day: "Mié 02", isToday: false, holiday: null, events: [{ time: "11:00", title: "Emisión NV-0119 RedSalud", kind: "gcal" }] },
+              { day: "Jue 03", isToday: false, holiday: null, events: [{ time: "16:00", title: "1:1 Delivery", kind: "gcal" }] },
+              { day: "Vie 04", isToday: false, holiday: null, events: [{ time: "Hito", title: "Cierre facturación nov.", kind: "hito" }] },
+              { day: "Sáb 05", isToday: false, holiday: null, events: [] },
+              { day: "Dom 06", isToday: false, holiday: null, events: [] },
+              { day: "—", isToday: false, holiday: null, events: [] }
+            ]
+          },
+          {
+            label: "07 – 13 Dic 2026",
+            milestone: "Cierre comercial Q4 + Demo Portal Bupa",
+            days: [
+              { day: "Lun 07", isToday: false, holiday: null, events: [{ time: "10:00", title: "Sync Comercial", kind: "gcal" }] },
+              { day: "Mar 08", isToday: false, holiday: { label: "Inmaculada Concepción", type: "legal" }, events: [] },
+              { day: "Mié 09", isToday: false, holiday: null, events: [{ time: "16:00", title: "Demo Portal SURA", kind: "gcal" }] },
+              { day: "Jue 10", isToday: true, holiday: null, events: [{ time: "09:30", title: "Daily Garage Labs", kind: "gcal" }, { time: "15:00", title: "Rev. Portal Bupa", kind: "gcal" }, { time: "Hito", title: "Cierre Q4 + NV-0123", kind: "hito" }] },
+              { day: "Vie 11", isToday: false, holiday: { label: "Tarde libre GL (14:00)", type: "gl" }, events: [{ time: "11:00", title: "Kickoff Melón", kind: "gcal" }] },
+              { day: "Sáb 12", isToday: false, holiday: null, events: [] },
+              { day: "Dom 13", isToday: false, holiday: null, events: [] }
+            ]
+          },
+          {
+            label: "14 – 20 Dic 2026",
+            milestone: "Aprobación presupuestos 2027 + Renovación bolsas",
+            days: [
+              { day: "Lun 14", isToday: false, holiday: null, events: [{ time: "10:00", title: "Comité Gerencia", kind: "gcal" }] },
+              { day: "Mar 15", isToday: false, holiday: null, events: [{ time: "15:00", title: "Renovación Bolsa SURA", kind: "gcal" }] },
+              { day: "Mié 16", isToday: false, holiday: null, events: [{ time: "11:30", title: "Revisión Banco Int.", kind: "gcal" }] },
+              { day: "Jue 17", isToday: false, holiday: null, events: [{ time: "Hito", title: "Cierre presupuestos 2027", kind: "hito" }] },
+              { day: "Vie 18", isToday: false, holiday: null, events: [{ time: "17:00", title: "Retrospectiva Q4", kind: "gcal" }] },
+              { day: "Sáb 19", isToday: false, holiday: null, events: [] },
+              { day: "Dom 20", isToday: false, holiday: null, events: [] }
+            ]
+          },
+          {
+            label: "21 – 27 Dic 2026",
+            milestone: "Despliegues pre-navidad + Congelamiento productivo",
+            days: [
+              { day: "Lun 21", isToday: false, holiday: null, events: [{ time: "09:30", title: "Go-live Portal v2", kind: "gcal" }] },
+              { day: "Mar 22", isToday: false, holiday: null, events: [{ time: "Hito", title: "Code Freeze Navidad", kind: "hito" }] },
+              { day: "Mié 23", isToday: false, holiday: null, events: [{ time: "12:00", title: "Almuerzo fin de año GL", kind: "gcal" }] },
+              { day: "Jue 24", isToday: false, holiday: { label: "Medio día GL (tarde)", type: "gl" }, events: [] },
+              { day: "Vie 25", isToday: false, holiday: { label: "Navidad", type: "legal" }, events: [] },
+              { day: "Sáb 26", isToday: false, holiday: null, events: [] },
+              { day: "Dom 27", isToday: false, holiday: null, events: [] }
+            ]
+          },
+          {
+            label: "28 – 31 Dic 2026",
+            milestone: "Cierre contable anual + Conciliación SII",
+            days: [
+              { day: "Lun 28", isToday: false, holiday: null, events: [{ time: "10:00", title: "Revisión cobranza dic.", kind: "gcal" }] },
+              { day: "Mar 29", isToday: false, holiday: null, events: [{ time: "15:00", title: "Cierre horas bolsas", kind: "gcal" }] },
+              { day: "Mié 30", isToday: false, holiday: null, events: [{ time: "Hito", title: "Cierre contable 2026", kind: "hito" }] },
+              { day: "Jue 31", isToday: false, holiday: { label: "Tarde libre Año Nuevo GL", type: "gl" }, events: [] },
+              { day: "—", isToday: false, holiday: null, events: [] },
+              { day: "—", isToday: false, holiday: null, events: [] },
+              { day: "—", isToday: false, holiday: null, events: [] }
+            ]
+          }
         ];
+        if (typeof window.dashboardWeekIdx !== "number") window.dashboardWeekIdx = 1;
+        const wk = DECEMBER_WEEKS[window.dashboardWeekIdx] || DECEMBER_WEEKS[1];
+        const weekDays = wk.days;
         main.innerHTML = `
           <div class="page-header">
-            <div><h1 class="page-title">Dashboard</h1><p class="page-subtitle">Hito de la semana: <strong>Cierre comercial Q4 + Demo Portal Bupa</strong> · Toro de la semana: <strong>Matías Rojas</strong></p></div>
+            <div><h1 class="page-title">Dashboard</h1><p class="page-subtitle">Hito de la semana (${wk.label}): <strong>${wk.milestone}</strong> · Toro de la semana: <strong>Matías Rojas</strong></p></div>
             <div style="display:flex; gap:8px; align-items:center;"><span class="badge badge-accent">Google conectado</span><button type="button" class="btn btn-sm" onclick="renderView('kanbans')">Ir a mi Kanban personal</button></div>
           </div>
 
@@ -2576,9 +2637,14 @@
 
           <section class="card">
             <div class="kpi-head" style="flex-wrap:wrap; gap:8px;">
-              <div>
-                <strong>Calendario de la semana · Diciembre 2026</strong>
-                <span class="kpi-meta" style="margin-left:8px;">Google Calendar + Feriados legales Chile + Feriados Garage Labs</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong>Calendario · ${wk.label}</strong>
+                <div style="display:inline-flex; gap:4px; align-items:center;">
+                  <button type="button" class="btn btn-sm" ${window.dashboardWeekIdx<=0?'disabled style="opacity:0.45;cursor:not-allowed;"':''} onclick="if(window.dashboardWeekIdx>0){window.dashboardWeekIdx--; renderView('dashboard');}" title="Semana anterior (Diciembre 2026)">←</button>
+                  <button type="button" class="btn btn-sm" onclick="window.dashboardWeekIdx=1; renderView('dashboard')">Hoy</button>
+                  <button type="button" class="btn btn-sm" ${window.dashboardWeekIdx>=DECEMBER_WEEKS.length-1?'disabled style="opacity:0.45;cursor:not-allowed;"':''} onclick="if(window.dashboardWeekIdx<${DECEMBER_WEEKS.length-1}){window.dashboardWeekIdx++; renderView('dashboard');}" title="Semana siguiente (Diciembre 2026)">→</button>
+                </div>
+                <span class="kpi-meta">Navegación acotada a Diciembre 2026</span>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:11px;">
                 <span class="badge badge-danger">Feriado legal Chile</span>
@@ -2588,7 +2654,7 @@
               </div>
             </div>
             <div style="display:grid; grid-template-columns:repeat(7, minmax(110px, 1fr)); gap:8px; margin-top:10px; overflow-x:auto;">
-              ${weekDays.map(d => `
+              ${weekDays.map(d => d.day === "—" ? `<div style="border:1px dashed var(--gl-border); border-radius:9px; padding:8px; opacity:0.4; min-height:92px;"></div>` : `
                 <div style="border:1px solid ${d.isToday ? 'var(--gl-accent)' : 'var(--gl-border)'}; border-radius:9px; padding:8px; background:${d.isToday ? 'var(--gl-accent-soft)' : 'var(--gl-subtle)'}; min-height:92px; display:flex; flex-direction:column; gap:5px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:11.5px; font-weight:700; color:${d.isToday ? 'var(--gl-accent)' : 'var(--gl-text)'};">${d.day}</span>
@@ -3990,7 +4056,12 @@
         }
       } else {
         const g = {
-          other_apps: ["Otras apps", "Accesos externos reales de other_apps/index.html.erb", ["Aplicación", "Descripción", "URL"], [["Garage Plane", "Manejo de proyectos de desarrollo y atención al cliente", "https://plane.garagelabs.cl"], ["Garage Docs", "Base de conocimiento y gestión documental", "https://docs.garagelabs.cl"]]]
+          other_apps: ["Otras apps", "Accesos externos del ecosistema Garage Labs (other_apps/index.html.erb)", ["Aplicación", "Descripción", "URL"], [
+            ["Garage Plane", "Manejo de proyectos de desarrollo, épicas y atención al cliente", "<a href='https://plane.garagelabs.cl' target='_blank' rel='noopener' style='color:var(--gl-accent);text-decoration:underline;'>https://plane.garagelabs.cl ↗</a>"],
+            ["Garage Docs", "Base de conocimiento y gestión documental", "<a href='https://docs.garagelabs.cl' target='_blank' rel='noopener' style='color:var(--gl-accent);text-decoration:underline;'>https://docs.garagelabs.cl ↗</a>"],
+            ["Fokkus Factory", "Embudo N2, acuso de recibo e historias de usuario hacia Plane (URL referencial)", "<a href='https://fokkus.garagelabs.cl' target='_blank' rel='noopener' style='color:var(--gl-accent);text-decoration:underline;'>https://fokkus.garagelabs.cl ↗</a>"],
+            ["BUK", "Gestión de personas, vacaciones, liquidaciones y beneficios El Toro", "<a href='https://garagelabs.buk.cl' target='_blank' rel='noopener' style='color:var(--gl-accent);text-decoration:underline;'>https://garagelabs.buk.cl ↗</a>"]
+          ]]
         }[view];
         main.innerHTML = renderSortableGenericTable(view, g[0], g[1], g[2], g[3]);
       }
