@@ -873,15 +873,18 @@
           </div>
         </div>
         <div class="modal-group">
-          <h3 class="modal-group-title">Permisos por sección</h3>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h3 class="modal-group-title" style="margin:0;">Permisos por sección (Pundit)</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="applyRolePreset('all')">Acceso total</button>
+              <button type="button" class="btn btn-sm" onclick="applyRolePreset('own')">Solo propios</button>
+              <button type="button" class="btn btn-sm" onclick="applyRolePreset('read')">Solo lectura</button>
+            </div>
+          </div>
           <div style="overflow-x:auto; border:1px solid var(--gl-border); border-radius:8px;">
-            <table style="width:100%; font-size:12px;">
+            <table style="width:100%; font-size:12.5px;">
               <thead><tr><th>Sección</th><th>Ver</th><th>Crear</th><th>Editar</th><th>Eliminar</th></tr></thead>
-              <tbody>
-                ${["Clientes", "Oportunidades", "Cotizaciones", "Notas de Venta", "Bolsas de horas", "Tareas", "Talentos", "Vacantes"].map(s => `
-                  <tr><th>${s}</th><td><select class="modal-field" style="padding:3px 6px;"><option>Todos</option><option>Propios</option><option>Ninguno</option></select></td><td><select class="modal-field" style="padding:3px 6px;"><option>Sí</option><option>No</option></select></td><td><select class="modal-field" style="padding:3px 6px;"><option>Todos</option><option>Propios</option><option>Ninguno</option></select></td><td><select class="modal-field" style="padding:3px 6px;"><option>No</option><option>Todos</option></select></td></tr>
-                `).join("")}
-              </tbody>
+              <tbody id="adminRoleMatrixBody"></tbody>
             </table>
           </div>
         </div>
@@ -1403,10 +1406,35 @@
       { id: 3, name: "Camila Valdés", email: "c.valdes@garagelabs.cl", role: "Delivery", active: true, admin: false, billing: false, superadmin: false, last_login: "Ayer 18:40" },
       { id: 4, name: "Valentina Vargas", email: "valentina@garagelabs.cl", role: "Administración", active: true, admin: false, billing: true, superadmin: false, last_login: "Hoy 09:50" }
     ];
+    const ROLE_SECTIONS = ["Clientes", "Oportunidades", "Cotizaciones", "Notas de Venta", "Facturas", "Bolsas de horas", "Tareas", "Talentos", "Vacantes", "Analytics"];
     const ADMIN_ROLES = [
-      { id: 1, name: "Admin", users_count: 1, is_default: false, scope: "Todas las secciones (lectura/escritura/eliminación)" },
-      { id: 2, name: "Comercial", users_count: 4, is_default: true, scope: "Clientes, Oportunidades, Cotizaciones, Notas de Venta" },
-      { id: 3, name: "Administración", users_count: 2, is_default: false, scope: "Notas de Venta, Facturas, Bolsas de horas (solo lectura)" }
+      {
+        id: 1, name: "Admin", users_count: 1, is_default: false,
+        badges: [{ text: "Acceso total (10 módulos)", cls: "badge-success" }],
+        matrix: ROLE_SECTIONS.map(s => ({ section: s, ver: "Todos", crear: "Sí", editar: "Todos", eliminar: "Todos" }))
+      },
+      {
+        id: 2, name: "Comercial", users_count: 4, is_default: true,
+        badges: [{ text: "Comercial: Propios / Todos", cls: "badge-info" }, { text: "Sin eliminación", cls: "badge-muted" }],
+        matrix: ROLE_SECTIONS.map(s => ({
+          section: s,
+          ver: ["Facturas"].includes(s) ? "Ninguno" : "Todos",
+          crear: ["Clientes", "Oportunidades", "Cotizaciones", "Tareas"].includes(s) ? "Sí" : "No",
+          editar: ["Clientes", "Oportunidades", "Cotizaciones", "Tareas"].includes(s) ? "Propios" : "Ninguno",
+          eliminar: "No"
+        }))
+      },
+      {
+        id: 3, name: "Administración", users_count: 2, is_default: false,
+        badges: [{ text: "Facturación y NV: Todos", cls: "badge-accent" }, { text: "Solo lectura en comercial", cls: "badge-muted" }],
+        matrix: ROLE_SECTIONS.map(s => ({
+          section: s,
+          ver: "Todos",
+          crear: ["Notas de Venta", "Facturas", "Bolsas de horas"].includes(s) ? "Sí" : "No",
+          editar: ["Notas de Venta", "Facturas", "Bolsas de horas"].includes(s) ? "Todos" : "Ninguno",
+          eliminar: "No"
+        }))
+      }
     ];
     const ADMIN_HOLIDAYS = [
       { id: 1, name: "Navidad", date: "25/12/2026", type: "Feriado legal", repeat: "Anual", ends: "Sin término" },
@@ -1470,13 +1498,75 @@
       ], () => openModal("admin-user-modal"));
     }
 
+    function renderRoleMatrixEditor(matrix = null) {
+      const tbody = document.getElementById("adminRoleMatrixBody");
+      if (!tbody) return;
+      const rows = matrix || ROLE_SECTIONS.map(s => ({ section: s, ver: "Todos", crear: "Sí", editar: "Propios", eliminar: "No" }));
+      tbody.innerHTML = rows.map(r => `<tr>
+        <th>${r.section}</th>
+        <td><select data-role-col="ver" class="modal-field" style="padding:4px 8px; height:30px;">${["Todos","Propios","Ninguno"].map(o=>`<option ${r.ver===o?'selected':''}>${o}</option>`).join("")}</select></td>
+        <td><select data-role-col="crear" class="modal-field" style="padding:4px 8px; height:30px;">${["Sí","No"].map(o=>`<option ${r.crear===o?'selected':''}>${o}</option>`).join("")}</select></td>
+        <td><select data-role-col="editar" class="modal-field" style="padding:4px 8px; height:30px;">${["Todos","Propios","Ninguno"].map(o=>`<option ${r.editar===o?'selected':''}>${o}</option>`).join("")}</select></td>
+        <td><select data-role-col="eliminar" class="modal-field" style="padding:4px 8px; height:30px;">${["No","Todos","Propios"].map(o=>`<option ${r.eliminar===o?'selected':''}>${o}</option>`).join("")}</select></td>
+      </tr>`).join("");
+    }
+
+    function applyRolePreset(preset) {
+      const rows = ROLE_SECTIONS.map(s => {
+        if (preset === "all") return { section: s, ver: "Todos", crear: "Sí", editar: "Todos", eliminar: "Todos" };
+        if (preset === "own") return { section: s, ver: "Propios", crear: "Sí", editar: "Propios", eliminar: "No" };
+        return { section: s, ver: "Todos", crear: "No", editar: "Ninguno", eliminar: "No" };
+      });
+      renderRoleMatrixEditor(rows);
+    }
+
+    function openAdminRoleModal(id = null) {
+      const r = id ? ADMIN_ROLES.find(x => x.id === id) : null;
+      const form = document.querySelector("#admin-role-modal form");
+      if (form) {
+        const nameIn = form.querySelector("input[type=text]");
+        const defCb = form.querySelector("input[type=checkbox]");
+        if (nameIn) nameIn.value = r ? r.name : "";
+        if (defCb) defCb.checked = r ? r.is_default : false;
+      }
+      renderRoleMatrixEditor(r ? r.matrix : null);
+      openModal("admin-role-modal");
+    }
+
+    function permBadge(val) {
+      const cls = (val === "Todos" || val === "Sí") ? "badge-success" : val === "Propios" ? "badge-info" : "badge-muted";
+      return `<span class="badge ${cls}">${val}</span>`;
+    }
+
     function openAdminRoleDetail(id) {
       const r = ADMIN_ROLES.find(x => x.id === id);
       if (!r) return;
-      openDetailModal(`Rol · ${r.name}`, `${r.users_count} usuarios asignados`, [
-        ["Por defecto al crear usuario", r.is_default ? "Sí" : "No"],
-        ["Alcance", r.scope]
-      ], () => openModal("admin-role-modal"));
+      openRichDetailModal({
+        title: `Rol · ${r.name}`,
+        subtitle: `${r.users_count} usuarios asignados · ${r.is_default ? "Asignado por defecto" : "Asignación manual"}`,
+        kpis: [
+          { label: "Usuarios asignados", value: String(r.users_count) },
+          { label: "Rol por defecto", value: r.is_default ? "Sí" : "No" }
+        ],
+        sections: [
+          {
+            title: "Matriz de permisos por sección (Pundit)",
+            html: `<div style="border:1px solid var(--gl-border); border-radius:8px; overflow:hidden;">
+              <table style="width:100%; font-size:12.5px;">
+                <thead><tr><th>Sección</th><th>Ver</th><th>Crear</th><th>Editar</th><th>Eliminar</th></tr></thead>
+                <tbody>${r.matrix.map(m => `<tr>
+                  <th>${m.section}</th>
+                  <td>${permBadge(m.ver)}</td>
+                  <td>${permBadge(m.crear)}</td>
+                  <td>${permBadge(m.editar)}</td>
+                  <td>${permBadge(m.eliminar)}</td>
+                </tr>`).join("")}</tbody>
+              </table>
+            </div>`
+          }
+        ],
+        editAction: () => openAdminRoleModal(r.id)
+      });
     }
 
     function openAdminResourceDetail(id) {
@@ -3964,13 +4054,13 @@
           main.innerHTML = `
             <div class="page-header"><div><h1 class="page-title">Administración · Roles y permisos</h1><p class="page-subtitle">Perfiles de acceso Pundit por sección (<code>app/views/admin/roles/index.html.erb</code>)</p></div></div>
             <div class="table-card responsive-table"><div class="table-wrapper"><table>
-              <thead><tr><th>Rol</th><th class="num">Usuarios</th><th>Por defecto</th><th>Alcance</th><th></th></tr></thead>
+              <thead><tr><th>Rol</th><th class="num">Usuarios</th><th>Por defecto</th><th>Permisos</th><th></th></tr></thead>
               <tbody>${ADMIN_ROLES.map(r => `<tr>
                 <th data-label="Rol"><a href="#" onclick="event.preventDefault(); openAdminRoleDetail(${r.id})" style="color:var(--gl-accent);">${r.name}</a></th>
                 <td data-label="Usuarios" class="num">${r.users_count}</td>
                 <td data-label="Por defecto">${r.is_default ? '<span class="badge badge-success">Sí</span>' : 'No'}</td>
-                <td data-label="Alcance">${r.scope}</td>
-                <td style="text-align:right;"><button type="button" class="row-menu-btn" aria-label="Acciones" onclick="openRowMenu(this, [{label:'Ver permisos', fn:()=>openAdminRoleDetail(${r.id})}, {label:'Editar', fn:()=>openModal('admin-role-modal')}, {label:'Eliminar', danger:true, fn:()=>deleteAdminItem('roles',${r.id},'${r.name}')}])">⋯</button></td>
+                <td data-label="Permisos"><div style="display:flex; flex-wrap:wrap; gap:6px;">${r.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join("")}</div></td>
+                <td style="text-align:right;"><button type="button" class="row-menu-btn" aria-label="Acciones" onclick="openRowMenu(this, [{label:'Ver permisos', fn:()=>openAdminRoleDetail(${r.id})}, {label:'Editar', fn:()=>openAdminRoleModal(${r.id})}, {label:'Eliminar', danger:true, fn:()=>deleteAdminItem('roles',${r.id},'${r.name}')}])">⋯</button></td>
               </tr>`).join("")}</tbody>
             </table></div></div>`;
         } else if (currentAdminTab === "resources") {
@@ -4070,6 +4160,7 @@
     document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => { renderView(btn.dataset.view); sidebar.classList.remove("is-mobile-open"); }));
     document.querySelectorAll(".admin-subitem").forEach(btn => btn.addEventListener("click", () => { currentAdminTab = btn.dataset.adminTab; renderView("admin"); sidebar.classList.remove("is-mobile-open"); }));
     renderTalentSeniorityOptions("Senior");
+    renderRoleMatrixEditor();
     renderView("dashboard");
   </script>
 </body>
